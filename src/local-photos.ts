@@ -26,6 +26,19 @@ const entries: [string, number, number, string, string?][] = [
   ['office/2.webp', 958, 606, 'Навыки персонального AI-офиса'],
 ]
 
+const publicImages = import.meta.glob<string>('../assets/public-portfolio/*/*.webp', {
+  eager: true,
+  import: 'default',
+  query: '?url',
+})
+
+export const publicPhotos: Partial<Record<string, Photo>> = Object.fromEntries(
+  entries.flatMap(([path, width, height, alt]) => {
+    const src = publicImages[`../assets/public-portfolio/${path}`]
+    return src ? [[path, { src, width, height, alt }]] : []
+  }),
+)
+
 declare const __LOCAL_PHOTOS__: string[]
 
 export const localPhotos: Partial<Record<string, Photo>> = import.meta.env.DEV

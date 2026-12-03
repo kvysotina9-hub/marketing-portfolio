@@ -6,7 +6,7 @@ import hero from '../assets/brand/hero.webp?url'
 import about from '../assets/brand/about.webp?url'
 import poster from '../assets/video/poster-v3.webp?url'
 import video from '../assets/video/ai-assistants.mp4?url'
-import { localPhotos } from './local-photos'
+import { localPhotos, publicPhotos } from './local-photos'
 
 export interface Photo {
   src: string
@@ -36,7 +36,7 @@ const approvedPhotos: Partial<Record<string, Photo>> = {
 }
 function getPhotos(paths: string[]) {
   return paths.flatMap((path) => {
-    const photo = approvedPhotos[path] ?? localPhotos[path]
+    const photo = approvedPhotos[path] ?? localPhotos[path] ?? publicPhotos[path]
     return photo ? [photo] : []
   })
 }
@@ -59,12 +59,17 @@ interface Letter {
   path: string
   authors: string[]
 }
-const letters = import.meta.env.DEV
+const localLetters = import.meta.env.DEV
   ? Object.values(import.meta.glob<Letter[]>('./letters.local.json', { eager: true, import: 'default' })).flat()
   : []
-export const recommendations = import.meta.env.DEV
-  ? letters.flatMap(({ path, authors }) => getPhotos([path]).map((photo) => ({ photo, authors })))
-  : []
+const publicLetters: Letter[] = [
+  { path: 'recommendations/1.webp', authors: ['Радиостанция «Мария FM», проект «Школа радио»'] },
+  { path: 'recommendations/2.webp', authors: ['Радиостанции «Мария FM» и «Русское Радио» в Кирове'] },
+]
+const letters = localLetters.length ? localLetters : publicLetters
+export const recommendations = letters.flatMap(({ path, authors }) =>
+  getPhotos([path]).map((photo) => ({ photo, authors })),
+)
 export const certificates: Partial<Record<string, Photo[]>> = {}
 export const brand = {
   name: site.hero.name,
