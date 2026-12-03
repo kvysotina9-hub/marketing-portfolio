@@ -421,7 +421,10 @@ function App() {
         <div className="contacts-grid">
           <div className="rich-text">
             <p>{contacts.intro}</p><p>{contacts.availability}</p><p>{contacts.formats}</p><p>{contacts.city}</p>
-            <a className="cta telegram-cta" href={contactLinks.telegram}><Icon name="telegram" />{contacts.cta}</a>
+            <div className="contact-actions">
+              <a className="cta telegram-cta" href={contactLinks.telegram}><Icon name="telegram" />{contacts.cta}</a>
+              {contactLinks.vk && <a className="cta" href={contactLinks.vk}><Icon name="talk" />Написать ВКонтакте</a>}
+            </div>
           </div>
           <address>
             <a href={contactLinks.telegram}><Icon name="telegram" /><span>Telegram <strong>@{contacts.telegram}</strong></span></a>
@@ -437,7 +440,7 @@ function App() {
       <div className="wrap footer-inner">
         <a href="#home" aria-label={brand.name}><img src={brand.logo} width="32" height="37" alt="" /></a>
         <div><p>{contacts.footer}</p><p>{contacts.disclaimer}</p>
-          {legal.privacyPage && <a href={legal.privacyPage}>Политика обработки персональных данных</a>}
+          <a href={legal.privacyPage}>Политика конфиденциальности</a>
         </div>
         <a className="back-top" href="#home"><Icon name="up" />Наверх</a>
       </div>

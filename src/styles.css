@@ -336,6 +336,7 @@ blockquote::before { content: '“'; color: var(--accent); font-size: 2.4rem; li
 .contacts address a { display: flex; gap: 9px; }
 .contacts address a svg { flex: none; margin-top: 4px; color: var(--peach); }
 .contacts .cta { gap: 6px; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .footer-inner .back-top { display: flex; gap: 5px; align-items: center; margin-left: auto; min-height: 44px; color: var(--purple); }
 .footer-inner .back-top svg { width: 18px; height: 18px; }
 

@@ -1,5 +1,1 @@
-interface LegalConfig {
-  privacyPage?: string
-}
-
-export const legal: LegalConfig = {}
+export const legal = { privacyPage: './privacy/' }

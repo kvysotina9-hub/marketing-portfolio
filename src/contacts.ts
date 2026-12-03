@@ -11,4 +11,5 @@ export const contactLinks = {
   phone: `tel:${contacts.phoneLabel.replace(/[^+\d]/g, '')}`,
   email: `mailto:${contacts.email}`,
   telegram: `https://t.me/${contacts.telegram}`,
+  vk: contacts.vk,
 }
