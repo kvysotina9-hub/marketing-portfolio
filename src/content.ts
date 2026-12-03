@@ -63,8 +63,19 @@ const localLetters = import.meta.env.DEV
   ? Object.values(import.meta.glob<Letter[]>('./letters.local.json', { eager: true, import: 'default' })).flat()
   : []
 const publicLetters: Letter[] = [
-  { path: 'recommendations/1.webp', authors: ['Радиостанция «Мария FM», проект «Школа радио»'] },
-  { path: 'recommendations/2.webp', authors: ['Радиостанции «Мария FM» и «Русское Радио» в Кирове'] },
+  {
+    path: 'recommendations/1.webp',
+    authors: [
+      'Анненков М. В. — генеральный директор радиостанции «Мария FM»',
+      'Карамазова Ю. В. — куратор проекта «Школа радио»',
+    ],
+  },
+  {
+    path: 'recommendations/2.webp',
+    authors: [
+      'Анненков Михаил Владимирович — генеральный директор радиостанций «Мария FM» и «Русское Радио» в г. Кирове',
+    ],
+  },
 ]
 const letters = localLetters.length ? localLetters : publicLetters
 export const recommendations = letters.flatMap(({ path, authors }) =>
